@@ -117,5 +117,48 @@
 	"region": {
 		"es": "[Región]",
 		"en": "[Region]"
-	}
+	},
+	"cover": "../../assets/destinations/costa-rica/costa-rica-1.jpg",
+	"coverAlt": {
+		"es": "Dos pescadores en el agua sosteniendo un sábalo",
+		"en": "Two anglers in the water holding a tarpon"
+	},
+	"coverPosition": "50% 15%",
+	"gallery": [
+		{
+			"src": "../../assets/destinations/costa-rica/costa-rica-1.jpg",
+			"alt": {
+				"es": "Dos pescadores en el agua sosteniendo un sábalo",
+				"en": "Two anglers in the water holding a tarpon"
+			}
+		},
+		{
+			"src": "../../assets/destinations/costa-rica/costa-rica-2.jpg",
+			"alt": {
+				"es": "Pescador con un jurel a bordo de la lancha",
+				"en": "Angler holding a jack on board the boat"
+			}
+		},
+		{
+			"src": "../../assets/destinations/costa-rica/costa-rica-3.jpg",
+			"alt": {
+				"es": "Sábalo junto a la lancha antes de liberarlo",
+				"en": "Tarpon beside the boat before release"
+			}
+		},
+		{
+			"src": "../../assets/destinations/costa-rica/costa-rica-4.jpg",
+			"alt": {
+				"es": "Pescador sonriente con un sábalo junto a la lancha",
+				"en": "Smiling angler with a tarpon beside the boat"
+			}
+		},
+		{
+			"src": "../../assets/destinations/costa-rica/costa-rica-5.jpg",
+			"alt": {
+				"es": "Sábalo nadando en la superficie",
+				"en": "Tarpon swimming at the surface"
+			}
+		}
+	]
 }

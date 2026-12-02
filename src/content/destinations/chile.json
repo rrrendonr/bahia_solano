@@ -117,5 +117,47 @@
 	"region": {
 		"es": "[Región]",
 		"en": "[Region]"
-	}
+	},
+	"cover": "../../assets/destinations/chile/chile-1.jpg",
+	"coverAlt": {
+		"es": "Pescador con una vidriola frente a los acantilados",
+		"en": "Angler holding a yellowtail amberjack in front of sea cliffs"
+	},
+	"gallery": [
+		{
+			"src": "../../assets/destinations/chile/chile-1.jpg",
+			"alt": {
+				"es": "Pescador con una vidriola frente a los acantilados",
+				"en": "Angler holding a yellowtail amberjack in front of sea cliffs"
+			}
+		},
+		{
+			"src": "../../assets/destinations/chile/chile-2.jpg",
+			"alt": {
+				"es": "Pescador sosteniendo un pez rojo a bordo",
+				"en": "Angler holding a red fish on board"
+			}
+		},
+		{
+			"src": "../../assets/destinations/chile/chile-3.jpg",
+			"alt": {
+				"es": "Pescador sentado en el bote con un pez de profundidad",
+				"en": "Angler seated on the boat with a deep-water fish"
+			}
+		},
+		{
+			"src": "../../assets/destinations/chile/chile-4.jpg",
+			"alt": {
+				"es": "Pescador con la caña doblada a contraluz",
+				"en": "Angler with a bent rod against the sun"
+			}
+		},
+		{
+			"src": "../../assets/destinations/chile/chile-5.jpg",
+			"alt": {
+				"es": "Plato de langosta servido en la mesa",
+				"en": "Lobster dish served at the table"
+			}
+		}
+	]
 }

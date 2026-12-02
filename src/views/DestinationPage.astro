@@ -15,6 +15,7 @@ import { localeMeta, locales, type Locale } from '../i18n/config';
 import { getAlternates, localizePath } from '../i18n/routes';
 import { useTranslations } from '../i18n/ui';
 import {
+	daysText,
 	destinationEyebrow,
 	destinationPath,
 	destinationQuotePath,
@@ -48,12 +49,15 @@ const { whatsapp } = site.contact;
 const eyebrow = destinationEyebrow(d, lang);
 
 const photos = [
-	...(d.cover ? [{ src: d.cover, alt: d.coverAlt?.[lang] ?? d.name }] : []),
+	// La portada solo se añade si no está ya dentro de la galería (evita fotos repetidas)
+	...(d.cover && !d.gallery.some((p) => p.src.src === d.cover?.src)
+		? [{ src: d.cover, alt: d.coverAlt?.[lang] ?? d.name }]
+		: []),
 	...d.gallery.map((p) => ({ src: p.src, alt: p.alt[lang] })),
 ];
 
 const headlineFacts = [
-	fill(dc.days, { n: pending(d.duration.days) }),
+	daysText(d.duration.days, dc.days, dc.daysPending),
 	d.mainSpecies?.[lang],
 	d.fishingType?.[lang],
 ]
@@ -63,11 +67,13 @@ const headlineFacts = [
 const summary = [
 	{
 		label: dc.summary.duration,
-		value: fill(dc.summary.durationValue, { days: pending(d.duration.days), nights: pending(d.duration.nights) }),
+		value:
+			d.duration.days === undefined
+				? dc.daysPending
+				: fill(dc.summary.durationValue, { days: String(d.duration.days), nights: pending(d.duration.nights) }),
 	},
 	{ label: dc.summary.fishingDays, value: pending(d.duration.fishingDays) },
 	{ label: dc.summary.species, value: pending(d.species?.[lang], '—') },
-	{ label: dc.summary.season, value: pending(d.season?.[lang], '—') },
 	{ label: dc.summary.departure, value: pending(d.departure?.[lang], '—') },
 	{ label: dc.summary.lodging, value: pending(d.lodging, '—') },
 ];
@@ -249,7 +255,7 @@ const schema = {
 									<div>
 										<h3>{o.data.name}</h3>
 										<p>
-											{o.data.country[lang]} · {fill(dc.days, { n: pending(o.data.duration.days) })}
+											{o.data.country[lang]} · {daysText(o.data.duration.days, dc.days, dc.daysPending)}
 										</p>
 									</div>
 								</a>

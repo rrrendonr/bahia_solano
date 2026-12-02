@@ -21,6 +21,8 @@ interface Props {
 	viewLabel: string;
 	image?: ImageMetadata;
 	imageAlt?: string;
+	/** Encuadre de la foto al recortarse (CSS object-position) */
+	imagePosition?: string;
 	featured?: boolean;
 	featuredLabel?: string;
 	wide?: boolean;
@@ -38,6 +40,7 @@ const {
 	viewLabel,
 	image,
 	imageAlt = '',
+	imagePosition,
 	featured = false,
 	featuredLabel,
 	wide = false,
@@ -56,7 +59,7 @@ const t = useTranslations(lang);
 	<div class="dest-media">
 		{
 			image ? (
-				<Image src={image} alt={imageAlt} widths={[480, 800, 1200]} sizes={featured || wide ? '(min-width: 64rem) 60vw, 100vw' : '(min-width: 48rem) 50vw, 100vw'} />
+				<Image src={image} alt={imageAlt} widths={[480, 800, 1200]} sizes={featured || wide ? '(min-width: 64rem) 60vw, 100vw' : '(min-width: 48rem) 50vw, 100vw'} style={imagePosition ? `object-position: ${imagePosition}` : undefined} />
 			) : (
 				<div class="media-placeholder" aria-hidden="true">[Foto: {name}]</div>
 			)
@@ -105,9 +108,17 @@ const t = useTranslations(lang);
 
 	.dest-card--featured .dest-media,
 	.dest-card--wide .dest-media {
+		position: relative;
 		flex: 999 1 30rem;
 		aspect-ratio: auto;
 		min-height: 18rem;
+	}
+
+	/* La foto llena el espacio sin estirar la tarjeta (sirve también para fotos verticales) */
+	.dest-card--featured .dest-media :global(img),
+	.dest-card--wide .dest-media :global(img) {
+		position: absolute;
+		inset: 0;
 	}
 
 	.dest-card--featured .dest-media {

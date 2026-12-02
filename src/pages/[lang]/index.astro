@@ -16,7 +16,6 @@ import StepCard from '../../components/cards/StepCard.astro';
 import DestinationCard from '../../components/cards/DestinationCard.astro';
 import { getEntry } from 'astro:content';
 import {
-	destinationEyebrow,
 	destinationFacts,
 	destinationPath,
 	destinationQuotePath,
@@ -42,10 +41,10 @@ const content = {
 		description:
 			'Paquetes de pesca deportiva en destinos salvajes de Colombia y Latinoamérica: vuelos, hospedaje y bote con tripulación, guía y equipo.',
 		heroEyebrow: 'Pesca deportiva · Colombia y más allá',
-		heroTitle: 'Pesca donde',
-		heroTitleAccent: 'el mar manda',
+		heroTitle: 'La mejor experiencia',
+		heroTitleAccent: 'de pesca',
 		heroText:
-			'Paquetes de pesca deportiva en destinos salvajes de Colombia y Latinoamérica. Vuelos, hospedaje y bote con tripulación, guía y equipo. Tú solo llegas a pescar.',
+			'El lodge, cabaña y hotel elegido para cada viaje, cerca del agua. Descansas bien y sales temprano a pescar.',
 		heroSecondary: 'Ver destinos',
 		heroAlt: 'Pesca deportiva a bordo de un bote en el mar Pacífico',
 		stepsEyebrow: 'El paquete',
@@ -71,10 +70,10 @@ const content = {
 		description:
 			'Sport fishing packages to wild destinations in Colombia and Latin America: flights, lodging and a boat with crew, guide and tackle.',
 		heroEyebrow: 'Sport fishing · Colombia and beyond',
-		heroTitle: 'Fish where',
-		heroTitleAccent: 'the sea rules',
+		heroTitle: 'The ultimate',
+		heroTitleAccent: 'fishing experience',
 		heroText:
-			'Sport fishing packages to wild destinations in Colombia and Latin America. Flights, lodging and a boat with crew, guide and tackle. You just show up and fish.',
+			'The lodge, cabin or hotel chosen for each trip, close to the water. Rest well and head out early to fish.',
 		heroSecondary: 'See destinations',
 		heroAlt: 'Sport fishing on board a boat in the Pacific Ocean',
 		stepsEyebrow: 'The package',
@@ -185,12 +184,13 @@ const schema = {
 								name={d.data.name}
 								href={destinationPath(lang, d.id)}
 								quoteHref={destinationQuotePath(lang, d.id)}
-								eyebrow={destinationEyebrow(d.data, lang)}
-								facts={destinationFacts(d.data, lang, toursText.detail.days)}
+								eyebrow={d.data.country[lang]}
+								facts={destinationFacts(d.data, lang, toursText.detail.days, toursText.detail.daysPending)}
 								summary={d.data.summary[lang]}
 								viewLabel={toursText.viewDestination}
 								image={d.data.cover}
 								imageAlt={d.data.coverAlt?.[lang]}
+								imagePosition={d.data.coverPosition}
 								featured={d.data.featured}
 								featuredLabel={toursText.featuredLabel}
 								wide={regularDestinations.length % 2 === 1 && d === regularDestinations.at(-1)}

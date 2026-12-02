@@ -5,23 +5,27 @@
 	},
 	"hero": {
 		"eyebrow": "Sobre nosotros",
-		"title": "Somos de aquí.",
-		"titleAccent": "El mar también.",
-		"intro": "[Una o dos frases sobre quiénes son: agencia local de Bahía Solano dedicada a la pesca deportiva.]",
-		"imageLabel": "[Foto panorámica: la bahía con la selva y los botes]"
+		"title": "Somos Bahía Solano",
+		"titleAccent": "Pesca",
+		"intro": "Buscamos fomentar el turismo por medio de grandes experiencias turísticas, cumpliendo objetivos de pesca en Colombia y en diferentes partes del mundo.",
+		"imageLabel": "[Foto panorámica: la bahía con la selva y los botes]",
+		"image": "../../assets/images/about-us.jpg",
+		"imageAlt": "Grupo de pescadores sonrientes sosteniendo un sábalo a bordo del bote, con la costa selvática al fondo"
 	},
 	"story": {
 		"eyebrow": "Nuestra historia",
-		"title": "[Titular de la historia]",
+		"title": "Más que pesca, experiencias que dejan huella.",
 		"paragraphs": [
-			"[Cómo empezó la agencia: año, quién la fundó y por qué.]",
-			"[Qué los diferencia hoy: los botes, la relación con el Darien Lodge, la gente local que trabaja con ustedes.]"
+			"Nacimos en 2018 con una pasión que nos mueve: conectar personas con la magia de la pesca y la aventura. Somos una agencia dedicada a brindar y compartir experiencias únicas, donde cada lanzamiento es una nueva oportunidad, cada destino una aventura y cada captura una historia que merece ser contada.",
+			"Nuestro propósito es llevarte más allá de la pesca, invitándote a descubrir nuevos lugares, vivir emociones inolvidables y crear recuerdos que perduren para siempre.",
+			"En nuestra operación trabajamos con capitanes de pesca que son pescadores artesanales, con años de experiencia en el mar, más guías y marineros que conocen muy bien la zona, que saben dónde y cuándo está el pez, adaptando experiencias con tecnología idónea de pesca."
 		],
-		"milestones": [
-			{ "year": "[Año]", "label": "[Hito: nace la agencia]" },
-			{ "year": "[Año]", "label": "[Hito: primer bote / alianza con el lodge]" },
-			{ "year": "[Año]", "label": "[Hito: hoy, tres botes]" }
-		]
+		"founder": {
+			"name": "Ramiro Gutiérrez",
+			"role": "Fundador",
+			"instagram": "https://www.instagram.com/ramiguti/",
+			"photo": "../../assets/images/fundador.jpg"
+		}
 	},
 	"values": {
 		"eyebrow": "Por qué elegirnos",

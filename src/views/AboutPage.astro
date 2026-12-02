@@ -1,5 +1,6 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
 import Icon from '../components/ui/Icon.astro';
@@ -8,6 +9,7 @@ import CtaBand from '../components/sections/CtaBand.astro';
 import { localeMeta, type Locale } from '../i18n/config';
 import { getAlternates } from '../i18n/routes';
 import { site } from '../config/site';
+import { useTranslations } from '../i18n/ui';
 
 interface Props {
 	lang: Locale;
@@ -18,6 +20,13 @@ const { lang } = Astro.props;
 const entry = await getEntry('about', lang);
 if (!entry) throw new Error(`Falta src/content/about/${lang}.json`);
 const c = entry.data;
+const t = useTranslations(lang);
+const founder = c.story.founder;
+
+/** "https://www.instagram.com/ramiguti/" → "ramiguti" */
+function instagramHandle(url: string): string {
+	return new URL(url).pathname.split('/').filter(Boolean)[0] ?? url;
+}
 
 const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
 
@@ -65,8 +74,23 @@ const schema = {
 			<p class="page-hero-intro">{c.hero.intro}</p>
 		</div>
 		<div class="container">
-			<!-- TODO: reemplazar por <Image> con la foto real (priority: es el elemento LCP) -->
-			<div class="page-hero-media media-placeholder" aria-hidden="true">{c.hero.imageLabel}</div>
+			{
+				c.hero.image ? (
+					<Image
+						src={c.hero.image}
+						alt={c.hero.imageAlt ?? ''}
+						widths={[640, 960, 1280, 1600, 2048]}
+						sizes="(min-width: 80rem) 1232px, calc(100vw - 3rem)"
+						loading="eager"
+						fetchpriority="high"
+						class="page-hero-media"
+					/>
+				) : (
+					<div class="page-hero-media media-placeholder" aria-hidden="true">
+						{c.hero.imageLabel}
+					</div>
+				)
+			}
 		</div>
 	</section>
 
@@ -77,15 +101,31 @@ const schema = {
 			<div class="story-body">
 				{c.story.paragraphs.map((p) => <p>{p}</p>)}
 				{
-					c.story.milestones.length > 0 && (
-						<ol role="list" class="milestones">
-							{c.story.milestones.map((m) => (
-								<li>
-									<span class="milestone-year">{m.year}</span>
-									<span class="milestone-label">{m.label}</span>
-								</li>
-							))}
-						</ol>
+					founder && (
+						<figure class="founder">
+							{founder.photo ? (
+								<Image src={founder.photo} alt="" width={80} height={80} densities={[1, 2]} class="founder-photo" />
+							) : (
+								<div class="founder-photo media-placeholder" aria-hidden="true">
+									{lang === 'es' ? 'Foto' : 'Photo'}
+								</div>
+							)}
+							<figcaption class="founder-info">
+								<span class="founder-name">{founder.name}</span>
+								<span class="founder-role">{founder.role}</span>
+								{founder.instagram && (
+									<a
+										class="founder-ig"
+										href={founder.instagram}
+										target="_blank"
+										rel="noopener"
+										aria-label={`Instagram ${founder.name}: @${instagramHandle(founder.instagram)} (${t('footer.newTab')})`}
+									>
+										<Icon name="instagram" size={18} strokeWidth={2} />@{instagramHandle(founder.instagram)}
+									</a>
+								)}
+							</figcaption>
+						</figure>
 					)
 				}
 			</div>
@@ -199,9 +239,15 @@ const schema = {
 	}
 
 	.page-hero-media {
+		display: block;
+		width: 100%;
+		height: auto;
 		margin-top: var(--space-16);
 		aspect-ratio: 4 / 3;
 		border-radius: var(--radius-lg);
+		object-fit: cover;
+		/* Encuadre en las caras del grupo al recortar en pantallas anchas */
+		object-position: 50% 22%;
 	}
 
 	@media (min-width: 48rem) {
@@ -232,30 +278,66 @@ const schema = {
 		color: var(--color-text-muted);
 	}
 
-	.milestones {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+	/* --- Fundador --- */
+	.founder {
+		display: flex;
+		align-items: center;
+		gap: var(--space-5);
 		margin-top: var(--space-6);
+		padding-top: var(--space-6);
 		border-top: 3px solid var(--color-navy-900);
 	}
 
-	.milestones li {
+	.founder :global(.founder-photo) {
+		flex-shrink: 0;
+		width: 5rem;
+		height: 5rem;
+		border-radius: var(--radius-full);
+		object-fit: cover;
+	}
+
+	.founder .media-placeholder {
+		display: grid;
+		place-items: center;
+		padding: 0;
+		font-size: var(--text-xs);
+	}
+
+	.founder-info {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-2);
-		padding: var(--space-5) var(--space-5) 0 0;
+		gap: var(--space-1);
 	}
 
-	.milestone-year {
+	.founder-name {
 		font-family: var(--font-heading);
 		font-weight: var(--weight-black);
-		font-size: 3rem;
+		font-size: var(--text-xl);
 		line-height: 1;
-		color: var(--color-cta);
+		text-transform: uppercase;
+		color: var(--color-navy-900);
 	}
 
-	.milestone-label {
+	.founder-role {
 		font-size: var(--text-base);
+	}
+
+	.founder-ig {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		min-height: var(--tap-target);
+		font-size: var(--text-base);
+		font-weight: var(--weight-semibold);
+		color: var(--color-accent);
+		text-decoration: none;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.founder-ig:hover {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
 	}
 
 	/* --- Valores --- */

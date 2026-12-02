@@ -5,23 +5,27 @@
 	},
 	"hero": {
 		"eyebrow": "About us",
-		"title": "We’re from here.",
-		"titleAccent": "So is the sea.",
-		"intro": "[One or two sentences about who you are: a local Bahía Solano agency focused on sport fishing.]",
-		"imageLabel": "[Panoramic photo: the bay with the jungle and the boats]"
+		"title": "We are Bahía Solano",
+		"titleAccent": "Pesca",
+		"intro": "We promote tourism through great travel experiences, helping anglers reach their fishing goals in Colombia and around the world.",
+		"imageLabel": "[Panoramic photo: the bay with the jungle and the boats]",
+		"image": "../../assets/images/about-us.jpg",
+		"imageAlt": "Group of smiling anglers holding a tarpon on board the boat, with the jungle coastline behind them"
 	},
 	"story": {
 		"eyebrow": "Our story",
-		"title": "[Story headline]",
+		"title": "More than fishing: experiences that leave a mark.",
 		"paragraphs": [
-			"[How the agency started: year, who founded it and why.]",
-			"[What sets you apart today: the boats, the partnership with Darien Lodge, the local people you work with.]"
+			"We were born in 2018 from a passion that drives us: connecting people with the magic of fishing and adventure. We are an agency dedicated to offering and sharing unique experiences, where every cast is a new opportunity, every destination an adventure and every catch a story worth telling.",
+			"Our purpose is to take you beyond fishing, inviting you to discover new places, feel unforgettable emotions and create memories that last forever.",
+			"We work with fishing captains who are artisanal fishermen with years of experience at sea, along with guides and deckhands who know the area inside out and know where and when the fish are, tailoring every trip with the right fishing technology."
 		],
-		"milestones": [
-			{ "year": "[Year]", "label": "[Milestone: the agency is founded]" },
-			{ "year": "[Year]", "label": "[Milestone: first boat / lodge partnership]" },
-			{ "year": "[Year]", "label": "[Milestone: today, three boats]" }
-		]
+		"founder": {
+			"name": "Ramiro Gutiérrez",
+			"role": "Founder",
+			"instagram": "https://www.instagram.com/ramiguti/",
+			"photo": "../../assets/images/fundador.jpg"
+		}
 	},
 	"values": {
 		"eyebrow": "Why fish with us",

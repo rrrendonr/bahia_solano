@@ -7,8 +7,8 @@
 		"en": "Colombia"
 	},
 	"summary": {
-		"es": "Pesca en el Pacífico chocoano, donde la selva baja hasta el mar. [Una frase más sobre el viaje.]",
-		"en": "Fishing on Colombia’s Chocó Pacific coast, where the jungle runs down to the sea. [One more sentence about the trip.]"
+		"es": "Pesca en el Pacífico chocoano, donde la selva baja hasta el mar.",
+		"en": "Fishing on Colombia’s Chocó Pacific coast, where the jungle runs down to the sea."
 	},
 	"headline": {
 		"es": "[Titular corto sobre el destino]",
@@ -138,14 +138,46 @@
 		"es": "Pacífico chocoano",
 		"en": "Chocó Pacific coast"
 	},
-	"highlights": [
+	"cover": "../../assets/destinations/bahia-solano/bahia-solano-1.jpg",
+	"coverAlt": {
+		"es": "Grupo de pescadores con atunes a bordo del bote",
+		"en": "Group of anglers with tuna on board the boat"
+	},
+	"gallery": [
 		{
-			"es": "vuelo desde Medellín",
-			"en": "flight from Medellín"
+			"src": "../../assets/destinations/bahia-solano/bahia-solano-1.jpg",
+			"alt": {
+				"es": "Grupo de pescadores con atunes a bordo del bote",
+				"en": "Group of anglers with tuna on board the boat"
+			}
 		},
 		{
-			"es": "Darien Lodge",
-			"en": "Darien Lodge"
+			"src": "../../assets/destinations/bahia-solano/bahia-solano-2.jpg",
+			"alt": {
+				"es": "Pescador sosteniendo un dorado a bordo",
+				"en": "Angler holding a mahi-mahi on board"
+			}
+		},
+		{
+			"src": "../../assets/destinations/bahia-solano/bahia-solano-3.jpg",
+			"alt": {
+				"es": "Pescador sosteniendo un mero en el bote",
+				"en": "Angler holding a grouper on the boat"
+			}
+		},
+		{
+			"src": "../../assets/destinations/bahia-solano/bahia-solano-4.jpg",
+			"alt": {
+				"es": "Tabla de comida servida a bordo del bote",
+				"en": "Food platter served on board the boat"
+			}
+		},
+		{
+			"src": "../../assets/destinations/bahia-solano/bahia-solano-5.jpg",
+			"alt": {
+				"es": "Pez vela junto al costado del bote",
+				"en": "Sailfish alongside the boat"
+			}
 		}
 	]
 }

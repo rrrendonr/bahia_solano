@@ -12,11 +12,10 @@ import CtaBand from '../components/sections/CtaBand.astro';
 import { localeMeta, type Locale } from '../i18n/config';
 import { getAlternates } from '../i18n/routes';
 import {
-	destinationEyebrow,
+	daysText,
 	destinationFacts,
 	destinationPath,
 	destinationQuotePath,
-	fill,
 	getDestinations,
 	pending,
 	type Destination,
@@ -46,7 +45,7 @@ const rows: { label: string; value: (d: Data) => string }[] = [
 	{ label: c.comparison.rows.country, value: (d) => d.country[lang] },
 	{ label: c.comparison.rows.fishingType, value: (d) => pending(d.fishingType?.[lang], '—') },
 	{ label: c.comparison.rows.species, value: (d) => pending(d.species?.[lang], '—') },
-	{ label: c.comparison.rows.duration, value: (d) => fill(c.detail.days, { n: pending(d.duration.days) }) },
+	{ label: c.comparison.rows.duration, value: (d) => daysText(d.duration.days, c.detail.days, c.detail.daysPending) },
 	{ label: c.comparison.rows.season, value: (d) => pending(d.season?.[lang], '—') },
 	{ label: c.comparison.rows.departure, value: (d) => pending(d.departure?.[lang], '—') },
 ];
@@ -95,12 +94,13 @@ const schema = {
 						name={d.data.name}
 						href={destinationPath(lang, d.id)}
 						quoteHref={destinationQuotePath(lang, d.id)}
-						eyebrow={destinationEyebrow(d.data, lang)}
-						facts={destinationFacts(d.data, lang, c.detail.days)}
+						eyebrow={d.data.country[lang]}
+						facts={destinationFacts(d.data, lang, c.detail.days, c.detail.daysPending)}
 						summary={d.data.summary[lang]}
 						viewLabel={c.viewDestination}
 						image={d.data.cover}
 						imageAlt={d.data.coverAlt?.[lang]}
+						imagePosition={d.data.coverPosition}
 						featured={d.data.featured}
 						featuredLabel={c.featuredLabel}
 						wide={isWide(d)}

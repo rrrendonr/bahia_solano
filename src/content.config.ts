@@ -29,47 +29,59 @@ const team = defineCollection({
 /** Textos de la página Sobre nosotros: un archivo por idioma (es.json, en.json). */
 const about = defineCollection({
 	loader: glob({ pattern: '*.json', base: './src/content/about' }),
-	schema: z.object({
-		seo: z.object({
-			title: z.string(),
-			description: z.string(),
+	schema: ({ image }) =>
+		z.object({
+			seo: z.object({
+				title: z.string(),
+				description: z.string(),
+			}),
+			hero: z.object({
+				eyebrow: z.string(),
+				title: z.string(),
+				titleAccent: z.string(),
+				intro: z.string(),
+				imageLabel: z.string(),
+				/** Foto principal de la página (ruta relativa al JSON) */
+				image: image().optional(),
+				imageAlt: z.string().optional(),
+			}),
+			story: z.object({
+				eyebrow: z.string(),
+				title: z.string(),
+				paragraphs: z.array(z.string()).min(1),
+				/** Fundador: nombre, cargo, Instagram y foto (opcional; sin foto se ve un espacio reservado) */
+				founder: z
+					.object({
+						name: z.string(),
+						role: z.string(),
+						instagram: z.url().optional(),
+						photo: image().optional(),
+					})
+					.optional(),
+			}),
+			values: z.object({
+				eyebrow: z.string(),
+				title: z.string(),
+				items: z.array(z.object({ icon: valueIcon, title: z.string(), text: z.string() })),
+			}),
+			team: z.object({
+				eyebrow: z.string(),
+				title: z.string(),
+				intro: z.string(),
+			}),
+			destination: z.object({
+				eyebrow: z.string(),
+				title: z.string(),
+				text: z.string(),
+				imageLabel: z.string(),
+				facts: z.array(z.object({ label: z.string(), value: z.string() })),
+			}),
+			cta: z.object({
+				title: z.string(),
+				titleAccent: z.string(),
+				text: z.string(),
+			}),
 		}),
-		hero: z.object({
-			eyebrow: z.string(),
-			title: z.string(),
-			titleAccent: z.string(),
-			intro: z.string(),
-			imageLabel: z.string(),
-		}),
-		story: z.object({
-			eyebrow: z.string(),
-			title: z.string(),
-			paragraphs: z.array(z.string()).min(1),
-			milestones: z.array(z.object({ year: z.string(), label: z.string() })),
-		}),
-		values: z.object({
-			eyebrow: z.string(),
-			title: z.string(),
-			items: z.array(z.object({ icon: valueIcon, title: z.string(), text: z.string() })),
-		}),
-		team: z.object({
-			eyebrow: z.string(),
-			title: z.string(),
-			intro: z.string(),
-		}),
-		destination: z.object({
-			eyebrow: z.string(),
-			title: z.string(),
-			text: z.string(),
-			imageLabel: z.string(),
-			facts: z.array(z.object({ label: z.string(), value: z.string() })),
-		}),
-		cta: z.object({
-			title: z.string(),
-			titleAccent: z.string(),
-			text: z.string(),
-		}),
-	}),
 });
 
 /**
@@ -112,6 +124,11 @@ const destinations = defineCollection({
 			excluded: z.array(localized).default([]),
 			cover: image().optional(),
 			coverAlt: localized.optional(),
+			/**
+			 * Encuadre de la portada cuando se recorta (CSS object-position), p. ej. "50% 20%".
+			 * Útil para fotos verticales: el segundo valor sube (0%) o baja (100%) el encuadre.
+			 */
+			coverPosition: z.string().optional(),
 			gallery: z.array(z.object({ src: image(), alt: localized })).default([]),
 		}),
 });
@@ -161,6 +178,8 @@ const toursPage = defineCollection({
 				lodging: z.string(),
 			}),
 			days: z.string(),
+			/** Se muestra en lugar de "{n} días" mientras el destino no tenga duración fija */
+			daysPending: z.string(),
 			aboutEyebrow: z.string(),
 			itineraryEyebrow: z.string(),
 			itineraryTitle: z.string(),

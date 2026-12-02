@@ -68,6 +68,7 @@
 			"lodging": "Lodging"
 		},
 		"days": "{n} days",
+		"daysPending": "Choose how many days to fish",
 		"aboutEyebrow": "The destination",
 		"itineraryEyebrow": "Itinerary",
 		"itineraryTitle": "Day by day",

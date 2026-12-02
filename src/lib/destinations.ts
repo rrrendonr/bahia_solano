@@ -30,14 +30,27 @@ export function destinationEyebrow(d: Destination['data'], lang: Locale): string
 }
 
 /**
- * Línea de datos de la tarjeta: "[N] días · vuelo desde Medellín · Darien Lodge".
- * Usa `highlights` si existen; si no, especie principal y temporada.
+ * Duración: "5 días" si el destino la tiene; si no, el texto de reemplazo
+ * (p. ej. "Elige el número de días a pescar").
  */
-export function destinationFacts(d: Destination['data'], lang: Locale, daysTemplate: string): string {
-	const days = fill(daysTemplate, { n: pending(d.duration.days) });
+export function daysText(days: number | undefined, template: string, pendingText: string): string {
+	return days === undefined ? pendingText : fill(template, { n: String(days) });
+}
+
+/**
+ * Línea de datos de la tarjeta: "5 días · Pez vela".
+ * Usa `highlights` si existen; si no, la especie principal (la temporada no se muestra).
+ */
+export function destinationFacts(
+	d: Destination['data'],
+	lang: Locale,
+	daysTemplate: string,
+	daysPending: string,
+): string {
+	const days = daysText(d.duration.days, daysTemplate, daysPending);
 	const rest = d.highlights.length
 		? d.highlights.map((h) => h[lang])
-		: [d.mainSpecies?.[lang], d.season?.[lang]].filter((v): v is string => Boolean(v));
+		: [d.mainSpecies?.[lang]].filter((v): v is string => Boolean(v));
 	return [days, ...rest].join(' · ');
 }
 
