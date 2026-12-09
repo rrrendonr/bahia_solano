@@ -6,8 +6,7 @@
 	"hero": {
 		"eyebrow": "Fishing tours",
 		"title": "Four destinations.",
-		"titleAccent": "One obsession.",
-		"intro": "From Colombia’s Chocó Pacific to [Chile], from the Orinoco to Costa Rica. [One sentence on what the trips have in common.]"
+		"titleAccent": "One obsession."
 	},
 	"featuredLabel": "Signature destination",
 	"viewDestination": "See destination",
@@ -31,23 +30,15 @@
 		"items": [
 			{
 				"question": "Do I need fishing experience?",
-				"answer": "[Answer: the guide works with beginners and experienced anglers alike.]"
-			},
-			{
-				"question": "Do I need a fishing license?",
-				"answer": "[Answer: it may depend on the destination country.]"
+				"answer": "No experience needed: our team is always attentive to every angler’s needs. We have plans for beginners or first-timers as well as for advanced anglers."
 			},
 			{
 				"question": "What should I bring?",
-				"answer": "[Answer.]"
-			},
-			{
-				"question": "What if the weather keeps us in?",
-				"answer": "[Answer.]"
+				"answer": "You’re welcome to travel with your own tackle, but we can also bring it for you. You don’t need any special gear."
 			},
 			{
 				"question": "What is the cancellation policy?",
-				"answer": "[Answer.]"
+				"answer": "If BAHÍA SOLANO PESCA receives more than 180 days’ notice, the deposit is refunded, except for a 10% administrative fee.\n\nIf BAHÍA SOLANO PESCA receives between 179 and 91 days’ notice, 70% of the tour cost will be forfeited, unless the client can find a replacement, in which case a 10% administrative fee will apply.\n\nIf BAHÍA SOLANO PESCA receives less than 90 days’ notice, 100% of our costs will be forfeited, unless the client can find a replacement, in which case a 10% administrative fee will apply.\n\nNo refund will be made if you do not join the tour, join after departure or leave before it ends.\n\nIn cases of force majeure, unforeseeable circumstances or incapacity of the booking holder or a first-degree blood relative, the waiver request must include the corresponding supporting documents and be submitted within 15 calendar days of the trip’s start date; otherwise, the established policies apply."
 			}
 		]
 	},
@@ -61,11 +52,11 @@
 		"summary": {
 			"duration": "Duration",
 			"durationValue": "{days} days / {nights} nights",
-			"fishingDays": "Fishing days",
 			"species": "Species",
 			"season": "Season",
 			"departure": "Departs from",
-			"lodging": "Lodging"
+			"lodging": "Lodging",
+			"lodgingValue": "Choose your lodging: cabin, hotel or lodge, whichever you prefer"
 		},
 		"days": "{n} days",
 		"daysPending": "Choose how many days to fish",

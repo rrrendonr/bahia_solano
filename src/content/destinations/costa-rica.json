@@ -30,20 +30,20 @@
 		"en": "[Main species]"
 	},
 	"species": {
-		"es": "[Especies]",
-		"en": "[Species]"
+		"es": "Pez gallo, sábalo real o tarpón",
+		"en": "Roosterfish, tarpon"
 	},
 	"fishingType": {
-		"es": "[Tipo de pesca]",
-		"en": "[Fishing type]"
+		"es": "Mar abierto",
+		"en": "Offshore"
 	},
 	"season": {
-		"es": "[Meses]",
-		"en": "[Months]"
+		"es": "Entre diciembre y abril: época seca, ideal para pez vela y marlín.",
+		"en": "December to April: the dry season, ideal for sailfish and marlin."
 	},
 	"departure": {
-		"es": "[Ciudad]",
-		"en": "[City]"
+		"es": "San José",
+		"en": "San José"
 	},
 	"lodging": "[Lodge / hotel]",
 	"itinerary": [

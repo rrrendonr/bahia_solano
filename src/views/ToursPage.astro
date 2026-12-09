@@ -9,8 +9,11 @@ import SectionHeading from '../components/ui/SectionHeading.astro';
 import DestinationCard from '../components/cards/DestinationCard.astro';
 import FaqList from '../components/sections/FaqList.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+import { useTranslations } from '../i18n/ui';
 import { localeMeta, type Locale } from '../i18n/config';
-import { getAlternates } from '../i18n/routes';
+import { getAlternates, localizePath } from '../i18n/routes';
 import {
 	daysText,
 	destinationFacts,
@@ -35,6 +38,13 @@ const c = entry.data;
 const destinations = await getDestinations();
 const alternates = getAlternates('tours');
 const siteUrl = Astro.site ?? Astro.url;
+const t = useTranslations(lang);
+
+// Botón de WhatsApp de las preguntas frecuentes.
+// Con número en site.ts abre WhatsApp; mientras falte, lleva a la página de Contacto.
+const whatsappLink = site.contact.whatsapp
+	? { href: `https://wa.me/${site.contact.whatsapp}`, target: '_blank', rel: 'noopener' }
+	: { href: localizePath('contact', lang) };
 
 // Disposición del listado: destacados a todo el ancho; si los demás quedan impares, el último también
 const regular = destinations.filter((d) => !d.data.featured);
@@ -80,7 +90,7 @@ const schema = {
 				<p class="eyebrow">{c.hero.eyebrow}</p>
 				<h1 id="tours-title">{c.hero.title} <span class="accent">{c.hero.titleAccent}</span></h1>
 			</div>
-			<p class="page-hero-intro">{c.hero.intro}</p>
+			{c.hero.intro && <p class="page-hero-intro">{c.hero.intro}</p>}
 		</div>
 	</section>
 
@@ -149,7 +159,13 @@ const schema = {
 	<!-- Preguntas frecuentes generales -->
 	<section class="section" aria-labelledby="faq-title">
 		<div class="container split">
-			<SectionHeading id="faq-title" eyebrow={c.faq.eyebrow} title={c.faq.title} intro={c.faq.intro} />
+			<div class="faq-aside">
+				<SectionHeading id="faq-title" eyebrow={c.faq.eyebrow} title={c.faq.title} intro={c.faq.intro} />
+				<Button variant="outline" class="faq-whatsapp" {...whatsappLink}>
+					<Icon name="message" size={22} strokeWidth={2} />
+					{t('cta.whatsapp')}
+				</Button>
+			</div>
 			<FaqList items={c.faq.items} class="faq-list" />
 		</div>
 	</section>
@@ -270,9 +286,15 @@ const schema = {
 		gap: var(--space-16);
 	}
 
-	.split > :global(.section-heading) {
+	.faq-aside {
 		flex: 1 1 20rem;
 		max-width: 25rem;
+	}
+
+	.faq-aside :global(.faq-whatsapp) {
+		margin-top: var(--space-6);
+		max-width: 100%;
+		white-space: normal;
 	}
 
 	.split > :global(.faq-list) {

@@ -30,20 +30,20 @@
 		"en": "[Main species]"
 	},
 	"species": {
-		"es": "[Especies]",
-		"en": "[Species]"
+		"es": "Dorado, pez vela, marlín, aleta amarilla, pez gallo, atún",
+		"en": "Mahi-mahi, sailfish, marlin, yellowfin tuna, roosterfish, tuna"
 	},
 	"fishingType": {
-		"es": "[Mar abierto / costera]",
-		"en": "[Offshore / inshore]"
+		"es": "Mar abierto",
+		"en": "Offshore"
 	},
 	"season": {
-		"es": "[Meses]",
-		"en": "[Months]"
+		"es": "Todo el año; planifica según la especie objetivo.",
+		"en": "Year-round; plan around your target species."
 	},
 	"departure": {
-		"es": "Medellín (vuelo incluido)",
-		"en": "Medellín (flight included)"
+		"es": "Medellín",
+		"en": "Medellín"
 	},
 	"lodging": "Darien Lodge",
 	"itinerary": [

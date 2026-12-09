@@ -6,8 +6,7 @@
 	"hero": {
 		"eyebrow": "Tours de pesca",
 		"title": "Cuatro destinos.",
-		"titleAccent": "Una sola obsesión.",
-		"intro": "Del Pacífico chocoano a [Chile], del Orinoco a Costa Rica. [Una frase sobre qué tienen en común los viajes.]"
+		"titleAccent": "Una sola obsesión."
 	},
 	"featuredLabel": "Destino principal",
 	"viewDestination": "Ver destino",
@@ -31,23 +30,15 @@
 		"items": [
 			{
 				"question": "¿Necesito experiencia pescando?",
-				"answer": "[Respuesta: el guía acompaña a principiantes y a pescadores con experiencia.]"
-			},
-			{
-				"question": "¿Necesito licencia de pesca?",
-				"answer": "[Respuesta: puede depender del país de destino.]"
+				"answer": "No requieres experiencia: contamos con personal que siempre estará atento a las necesidades de cualquier pescador. Tenemos planes tanto para pescadores novatos o sin experiencia como para pescadores avanzados."
 			},
 			{
 				"question": "¿Qué debo llevar?",
-				"answer": "[Respuesta.]"
-			},
-			{
-				"question": "¿Qué pasa si el clima no deja salir?",
-				"answer": "[Respuesta.]"
+				"answer": "Si bien puedes viajar con tu equipo de pesca, también podemos encargarnos de llevarlo por ti. No necesitas llevar equipamiento especial."
 			},
 			{
 				"question": "¿Cuál es la política de cancelación?",
-				"answer": "[Respuesta.]"
+				"answer": "Si BAHÍA SOLANO PESCA tiene más de 180 días de aviso, el depósito es reembolsado, a excepción del 10 % de gastos administrativos.\n\nSi BAHÍA SOLANO PESCA tiene entre 179 y 91 días de anticipación, se perderá el 70 % de los costos del tour, a menos que el cliente pueda encontrar un reemplazo, en cuyo caso se aplicará una tarifa administrativa del 10 %.\n\nSi BAHÍA SOLANO PESCA tiene menos de 90 días de aviso, se perderá el 100 % de nuestros costos, a menos que el cliente pueda encontrar un reemplazo, en cuyo caso se aplicará una tarifa administrativa del 10 %.\n\nSi no se une al tour, se une después de la salida o se va antes de su finalización, no se realizará ningún reembolso.\n\nEn caso de fuerza mayor, caso fortuito o incapacidad del titular de la reserva o de un familiar en primer grado de consanguinidad, la solicitud de exoneración debe ir acompañada del (los) soporte(s) correspondiente(s) y presentarse dentro de los 15 días corrientes contados a partir de la fecha inicial del viaje; de lo contrario, aplican las políticas establecidas."
 			}
 		]
 	},
@@ -61,11 +52,11 @@
 		"summary": {
 			"duration": "Duración",
 			"durationValue": "{days} días / {nights} noches",
-			"fishingDays": "Días de pesca",
 			"species": "Especies",
 			"season": "Temporada",
 			"departure": "Sale desde",
-			"lodging": "Hospedaje"
+			"lodging": "Hospedaje",
+			"lodgingValue": "Elige tu hospedaje: cabaña, hotel o lodge, el que prefieras"
 		},
 		"days": "{n} días",
 		"daysPending": "Elige el número de días a pescar",

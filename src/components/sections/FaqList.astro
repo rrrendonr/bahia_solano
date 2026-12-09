@@ -2,6 +2,7 @@
 /**
  * Preguntas frecuentes en acordeón nativo (<details>), sin JavaScript.
  * Incluye datos estructurados FAQPage.
+ * Una respuesta puede tener varios párrafos: sepáralos con una línea en blanco ("\n\n").
  */
 interface Props {
 	items: { question: string; answer: string }[];
@@ -18,7 +19,7 @@ const schema = {
 	mainEntity: items.map((item) => ({
 		'@type': 'Question',
 		name: item.question,
-		acceptedAnswer: { '@type': 'Answer', text: item.answer },
+		acceptedAnswer: { '@type': 'Answer', text: item.answer.replace(/\n\n+/g, ' ') },
 	})),
 };
 ---
@@ -34,7 +35,11 @@ const schema = {
 						<path d="M5 12h14" />
 					</svg>
 				</summary>
-				<p>{item.answer}</p>
+				<div class="answer">
+					{item.answer.split(/\n\n+/).map((paragraph) => (
+						<p>{paragraph}</p>
+					))}
+				</div>
 			</details>
 		))
 	}
@@ -81,7 +86,10 @@ const schema = {
 		transform: rotate(45deg);
 	}
 
-	details p {
+	.answer {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-4);
 		max-width: 40rem;
 		padding-bottom: var(--space-6);
 		color: var(--color-text-muted);

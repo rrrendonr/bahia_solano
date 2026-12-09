@@ -39,8 +39,8 @@
 		"linkLabel": "See all on Tours",
 		"fromTours": [
 			0,
-			2,
-			4
+			1,
+			2
 		]
 	}
 }

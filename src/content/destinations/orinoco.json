@@ -30,20 +30,20 @@
 		"en": "[Main species]"
 	},
 	"species": {
-		"es": "[Especies]",
-		"en": "[Species]"
+		"es": "Payara, tucunaré, cachama, palometa, sapora",
+		"en": "Payara, peacock bass, cachama, palometa, sapora"
 	},
 	"fishingType": {
-		"es": "[Tipo de pesca]",
-		"en": "[Fishing type]"
+		"es": "Pesca de río",
+		"en": "River fishing"
 	},
 	"season": {
-		"es": "[Meses]",
-		"en": "[Months]"
+		"es": "De enero a abril: temporada más seca, con menos lluvia y días más soleados.",
+		"en": "January to April: the drier season, with less rain and sunnier days."
 	},
 	"departure": {
-		"es": "[Ciudad]",
-		"en": "[City]"
+		"es": "Medellín",
+		"en": "Medellín"
 	},
 	"lodging": "[Lodge / hotel]",
 	"itinerary": [

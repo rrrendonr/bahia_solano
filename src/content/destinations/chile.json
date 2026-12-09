@@ -30,20 +30,20 @@
 		"en": "[Main species]"
 	},
 	"species": {
-		"es": "[Especies]",
-		"en": "[Species]"
+		"es": "Marlín, seriola o cola amarilla, polyprion o wreckfish",
+		"en": "Marlin, yellowtail amberjack (seriola), wreckfish (polyprion)"
 	},
 	"fishingType": {
-		"es": "[Tipo de pesca]",
-		"en": "[Fishing type]"
+		"es": "Mar abierto",
+		"en": "Offshore"
 	},
 	"season": {
-		"es": "[Meses]",
-		"en": "[Months]"
+		"es": "Entre octubre y finales de abril: temporada más seca, con menos lluvia y días más soleados.",
+		"en": "October to late April: the drier season, with less rain and sunnier days."
 	},
 	"departure": {
-		"es": "[Ciudad]",
-		"en": "[City]"
+		"es": "Santiago",
+		"en": "Santiago"
 	},
 	"lodging": "[Lodge / hotel]",
 	"itinerary": [

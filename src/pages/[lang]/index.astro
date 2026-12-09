@@ -13,14 +13,7 @@ import SponsorsMarquee from '../../components/sections/SponsorsMarquee.astro';
 import Button from '../../components/ui/Button.astro';
 import SectionHeading from '../../components/ui/SectionHeading.astro';
 import StepCard from '../../components/cards/StepCard.astro';
-import DestinationCard from '../../components/cards/DestinationCard.astro';
-import { getEntry } from 'astro:content';
-import {
-	destinationFacts,
-	destinationPath,
-	destinationQuotePath,
-	getDestinations,
-} from '../../lib/destinations';
+import DestinationsGrid from '../../components/sections/DestinationsGrid.astro';
 import TestimonialCard from '../../components/cards/TestimonialCard.astro';
 import { getLangStaticPaths, isLocale, localeMeta } from '../../i18n/config';
 import { getAlternates, localizePath } from '../../i18n/routes';
@@ -99,9 +92,6 @@ const content = {
 const c = content[lang];
 
 // Destinos (los mismos del listado de Tours)
-const destinations = await getDestinations();
-const toursText = (await getEntry('toursPage', lang))?.data;
-const regularDestinations = destinations.filter((d) => !d.data.featured);
 
 // Imagen para redes sociales (1200×630) generada a partir de la foto del hero
 const ogImage = await getImage({ src: heroImage, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
@@ -175,30 +165,7 @@ const schema = {
 	<section id="destinos" class="section section--flush-top" aria-labelledby="tours-title">
 		<div class="container">
 			<SectionHeading id="tours-title" eyebrow={c.toursEyebrow} title={c.toursTitle} />
-			<div class="tours-grid">
-				{
-					toursText &&
-						destinations.map((d) => (
-							<DestinationCard
-								lang={lang}
-								name={d.data.name}
-								href={destinationPath(lang, d.id)}
-								quoteHref={destinationQuotePath(lang, d.id)}
-								eyebrow={d.data.country[lang]}
-								facts={destinationFacts(d.data, lang, toursText.detail.days, toursText.detail.daysPending)}
-								summary={d.data.summary[lang]}
-								viewLabel={toursText.viewDestination}
-								image={d.data.cover}
-								imageAlt={d.data.coverAlt?.[lang]}
-								imagePosition={d.data.coverPosition}
-								featured={d.data.featured}
-								featuredLabel={toursText.featuredLabel}
-								wide={regularDestinations.length % 2 === 1 && d === regularDestinations.at(-1)}
-								headingLevel="h3"
-							/>
-						))
-				}
-			</div>
+			<DestinationsGrid lang={lang} />
 		</div>
 	</section>
 
@@ -325,17 +292,6 @@ const schema = {
 		padding-top: 0;
 	}
 
-	@media (min-width: 48rem) {
-		.tours-grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-	}
-
-	.tours-grid {
-		display: grid;
-		gap: var(--space-7);
-		margin-top: var(--space-12);
-	}
 
 	.testimonials {
 		background: var(--color-surface-muted);

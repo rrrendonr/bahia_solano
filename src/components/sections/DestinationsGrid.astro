@@ -1,0 +1,65 @@
+---
+/**
+ * Cuadrícula de tarjetas de destinos (la misma en Inicio y en Sobre nosotros).
+ * El destino destacado va en grande; si los demás son impares, el último va ancho.
+ * Contenido: src/content/destinations/*.json y textos de src/content/tours-page/.
+ */
+import { getEntry } from 'astro:content';
+import DestinationCard from '../cards/DestinationCard.astro';
+import {
+	destinationFacts,
+	destinationPath,
+	destinationQuotePath,
+	getDestinations,
+} from '../../lib/destinations';
+import type { Locale } from '../../i18n/config';
+
+interface Props {
+	lang: Locale;
+}
+
+const { lang } = Astro.props;
+const destinations = await getDestinations();
+const toursText = (await getEntry('toursPage', lang))?.data;
+const regularDestinations = destinations.filter((d) => !d.data.featured);
+---
+
+{
+	toursText && (
+		<div class="destinations-grid">
+			{destinations.map((d) => (
+				<DestinationCard
+					lang={lang}
+					name={d.data.name}
+					href={destinationPath(lang, d.id)}
+					quoteHref={destinationQuotePath(lang, d.id)}
+					eyebrow={d.data.country[lang]}
+					facts={destinationFacts(d.data, lang, toursText.detail.days, toursText.detail.daysPending)}
+					summary={d.data.summary[lang]}
+					viewLabel={toursText.viewDestination}
+					image={d.data.cover}
+					imageAlt={d.data.coverAlt?.[lang]}
+					imagePosition={d.data.coverPosition}
+					featured={d.data.featured}
+					featuredLabel={toursText.featuredLabel}
+					wide={regularDestinations.length % 2 === 1 && d === regularDestinations.at(-1)}
+					headingLevel="h3"
+				/>
+			))}
+		</div>
+	)
+}
+
+<style>
+	.destinations-grid {
+		display: grid;
+		gap: var(--space-7);
+		margin-top: var(--space-12);
+	}
+
+	@media (min-width: 48rem) {
+		.destinations-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+</style>

@@ -69,12 +69,10 @@ const about = defineCollection({
 				title: z.string(),
 				intro: z.string(),
 			}),
-			destination: z.object({
-				eyebrow: z.string(),
+			/** Sección "Los destinos": título y texto del botón que lleva a Tours */
+			destinations: z.object({
 				title: z.string(),
-				text: z.string(),
-				imageLabel: z.string(),
-				facts: z.array(z.object({ label: z.string(), value: z.string() })),
+				linkLabel: z.string(),
 			}),
 			cta: z.object({
 				title: z.string(),
@@ -142,7 +140,8 @@ const toursPage = defineCollection({
 			eyebrow: z.string(),
 			title: z.string(),
 			titleAccent: z.string(),
-			intro: z.string(),
+			/** Texto junto al título (opcional; sin él, el título va solo) */
+			intro: z.string().optional(),
 		}),
 		featuredLabel: z.string(),
 		viewDestination: z.string(),
@@ -171,11 +170,12 @@ const toursPage = defineCollection({
 			summary: z.object({
 				duration: z.string(),
 				durationValue: z.string(),
-				fishingDays: z.string(),
 				species: z.string(),
 				season: z.string(),
 				departure: z.string(),
 				lodging: z.string(),
+				/** Texto de "Hospedaje", igual para todos los destinos */
+				lodgingValue: z.string(),
 			}),
 			days: z.string(),
 			/** Se muestra en lugar de "{n} días" mientras el destino no tenga duración fija */

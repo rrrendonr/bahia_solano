@@ -31,10 +31,10 @@
 		"eyebrow": "Por qué elegirnos",
 		"title": "Lo que no cambia en ningún viaje",
 		"items": [
-			{ "icon": "map-pin", "title": "Conocimiento local", "text": "[Guías y capitanes de la zona que saben dónde y cuándo está el pez.]" },
-			{ "icon": "shield", "title": "Seguridad", "text": "[Equipo de seguridad a bordo, permisos y protocolos.]" },
-			{ "icon": "fish", "title": "Pesca responsable", "text": "[Su política de captura y liberación o de cuidado de las especies.]" },
-			{ "icon": "check", "title": "Todo incluido", "text": "Vuelo desde Medellín, Darien Lodge, bote con tripulación, guía y equipo en un solo paquete." }
+			{ "icon": "map-pin", "title": "Conocimiento local", "text": "Capitanes de pesca que son pescadores artesanales, con años de experiencia en el mar, más guías y marineros que conocen muy bien la zona y saben dónde y cuándo está el pez." },
+			{ "icon": "shield", "title": "Seguridad", "text": "Incluimos un seguro de viaje básico y todos los papeles y la reglamentación necesaria, al día." },
+			{ "icon": "fish", "title": "Pesca responsable", "text": "Pescamos de manera responsable, liberando y cuidando cada especie y asegurando siempre las buenas condiciones de cada animal." },
+			{ "icon": "check", "title": "Todo incluido", "text": "No debes preocuparte por viajar cargado: nos encargamos de todo, incluido el equipo de pesca." }
 		]
 	},
 	"team": {
@@ -42,17 +42,9 @@
 		"title": "Quienes te llevan al agua",
 		"intro": "[Una frase sobre el equipo: capitanes y guías de Bahía Solano.]"
 	},
-	"destination": {
-		"eyebrow": "El destino",
-		"title": "Bahía Solano, Chocó",
-		"text": "Al norte del Pacífico colombiano, donde la selva baja hasta el mar. No hay carretera: se llega en avión o por agua. [Completar con lo que quieran destacar del lugar.]",
-		"imageLabel": "[Foto aérea o mapa: Bahía Solano en el Pacífico chocoano]",
-		"facts": [
-			{ "label": "Cómo llegar", "value": "Vuelo desde Medellín (incluido)" },
-			{ "label": "Mejor temporada", "value": "[Meses]" },
-			{ "label": "Clima", "value": "[Temperatura / lluvias]" },
-			{ "label": "Además", "value": "[Ballenas, Utría, playas…]" }
-		]
+	"destinations": {
+		"title": "Los destinos",
+		"linkLabel": "Ver todos los tours"
 	},
 	"cta": {
 		"title": "Ya nos conoces.",

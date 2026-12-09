@@ -58,7 +58,6 @@ const photos = [
 
 const headlineFacts = [
 	daysText(d.duration.days, dc.days, dc.daysPending),
-	d.mainSpecies?.[lang],
 	d.fishingType?.[lang],
 ]
 	.filter(Boolean)
@@ -72,10 +71,9 @@ const summary = [
 				? dc.daysPending
 				: fill(dc.summary.durationValue, { days: String(d.duration.days), nights: pending(d.duration.nights) }),
 	},
-	{ label: dc.summary.fishingDays, value: pending(d.duration.fishingDays) },
 	{ label: dc.summary.species, value: pending(d.species?.[lang], '—') },
 	{ label: dc.summary.departure, value: pending(d.departure?.[lang], '—') },
-	{ label: dc.summary.lodging, value: pending(d.lodging, '—') },
+	{ label: dc.summary.lodging, value: dc.summary.lodgingValue },
 ];
 
 const pageUrl = new URL(alternates[lang], siteUrl).href;
